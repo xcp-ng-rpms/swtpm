@@ -56,6 +56,10 @@ BuildRequires:  libcurl-devel
 Requires:       %{name}-libs = %{version}-%{release}
 Requires:       libtpms >= 0.6.0
 
+%if 0%{?xcpng} >= 9
+Provides: swtpm-xcpng = %{version}-%{release}
+%endif
+
 %description
 TPM emulator built on libtpms providing TPM functionality for QEMU VMs
 
