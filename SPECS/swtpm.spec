@@ -56,6 +56,10 @@ BuildRequires:  libcurl-devel
 Requires:       %{name}-libs = %{version}-%{release}
 Requires:       libtpms >= 0.6.0
 
+%if 0%{?xcpng} >= 9
+Provides: swtpm-xcpng = %{version}-%{release}
+%endif
+
 %description
 TPM emulator built on libtpms providing TPM functionality for QEMU VMs
 
@@ -63,6 +67,9 @@ TPM emulator built on libtpms providing TPM functionality for QEMU VMs
 Summary:        Common libraries for TPM emulators
 Group:          System Environment/Libraries
 License:        BSD
+%if 0%{?xcpng} >= 9
+Provides:	swtpm-libs-xcpng
+%endif
 
 %description    libs
 A library with callback functions for libtpms based TPM emulator
@@ -71,6 +78,9 @@ A library with callback functions for libtpms based TPM emulator
 Summary:        Include files for the TPM emulator's CUSE interface for usage by clients
 Group:          Development/Libraries
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+%if 0%{?xcpng} >= 9
+Provides:	swtpm-devel-xcpng
+%endif
 
 %description    devel
 Include files for the TPM emulator's CUSE interface.
@@ -81,6 +91,9 @@ License:        BSD
 Group:          Applications/Emulators
 Requires:       swtpm = %{version}-%{release}
 Requires:       bash gnutls-utils
+%if 0%{?xcpng} >= 9
+Provides:	swtpm-tools-xcpng
+%endif
 
 %description    tools
 Tools for the TPM emulator from the swtpm package
@@ -167,7 +180,9 @@ cp %{SOURCE1} %{buildroot}/%{_sysconfdir}/ssl/
 %{?_cov_results_package}
 
 %changelog
-* Fri Nov 27 2026 Thierry Escande <thierry.escande@vates.tech> - 0.7.5-1.1 - WIP
+* Fri Nov 27 2026 Thierry Escande <thierry.escande@vates.tech> - 0.7.5-1.1
+- Add Provides directives for swtpm-xcpng, swtpm-libs-xcpng, swtpm-devel-xcpng,
+  and swtpm-tools-xcpng
 - Sync with XenServer 0.7.5-1
 - *** Upstream changelog ***
   * Thu Sep 17 2026 Ross Lagerwall <ross.lagerwall@citrix.com> - 0.7.5-1
