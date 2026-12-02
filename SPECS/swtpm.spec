@@ -67,6 +67,7 @@ TPM emulator built on libtpms providing TPM functionality for QEMU VMs
 Summary:        Common libraries for TPM emulators
 Group:          System Environment/Libraries
 License:        BSD
+Provides:	swtpm-libs-xcpng
 
 %description    libs
 A library with callback functions for libtpms based TPM emulator
@@ -75,6 +76,7 @@ A library with callback functions for libtpms based TPM emulator
 Summary:        Include files for the TPM emulator's CUSE interface for usage by clients
 Group:          Development/Libraries
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Provides:	swtpm-devel-xcpng
 
 %description    devel
 Include files for the TPM emulator's CUSE interface.
@@ -85,6 +87,7 @@ License:        BSD
 Group:          Applications/Emulators
 Requires:       swtpm = %{version}-%{release}
 Requires:       bash gnutls-utils
+Provides:	swtpm-tools-xcpng
 
 %description    tools
 Tools for the TPM emulator from the swtpm package
